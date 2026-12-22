@@ -34,6 +34,51 @@ python -m pytest
 
 A full run takes about 15 seconds. 24 tests use the real data.
 
+## Data model
+
+```mermaid
+erDiagram
+  dim_fund ||--o{ fact_appropriation : pays
+  dim_department ||--o{ fact_appropriation : spends
+  dim_account ||--o{ fact_appropriation : "is for"
+  dim_coa ||--o{ fact_appropriation : "full code"
+  dim_fund {
+    text fund_code
+    text fund_description
+    text fund_type
+    text first_year
+    text last_year
+  }
+  dim_department {
+    text department_code
+    text department_description
+    text first_year
+    text last_year
+  }
+  dim_account {
+    text account_code
+    text account_description
+    text first_year
+    text last_year
+  }
+  dim_coa {
+    text coa_key
+    text fund_code
+    text department_code
+    text authority_code
+    text account_code
+  }
+  fact_appropriation {
+    text fiscal_year
+    text stage
+    text measure
+    text coa_key
+    text amount
+    text source_file
+    text source_row
+  }
+```
+
 ## Limits
 
 - It shows the planned budget, not what was spent.
